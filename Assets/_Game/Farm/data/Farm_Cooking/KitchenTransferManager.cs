@@ -167,4 +167,20 @@ public class KitchenTransferManager : MonoBehaviour
             transferredItems[entry.itemId] = entry.amount;
         }
     }
+    // Cập nhật số lượng của các phần tử trong kitchenTransferManager khi người chơi nhấn Cook
+    // public void DecreaseItem(string itemId, int amount)
+    // {
+    //     for (int i = 0; i < transferredItems.Count; i++)
+    //     {
+    //         if (transferredItems[i].Key == itemId)
+    //         {
+    //             int newValue = transferredItems[i].Value - amount;
+    //             if (newValue < 0) newValue = 0;
+
+    //             transferredItems[i] = new KeyValuePair<string, int>(itemId, newValue);
+    //             return;
+    //         }
+    //     }
+    // }
+
 }

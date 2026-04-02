@@ -58,7 +58,7 @@ public class CookingChallengeManager : MonoBehaviour
         centerCookingPanelUI.BindDish(currentDishData);
     }
 
-    public void RefreshHintsUI()
+    public void RefreshHintsUI()// làm mới UI của hints, dựa trên dish hiện tại. Nếu dish null thì sẽ xóa hết hint đi, nếu có dish thì sẽ hiển thị hint dựa trên dish đó
     {
         if (hintsBoxUI == null)
         {
@@ -75,7 +75,7 @@ public class CookingChallengeManager : MonoBehaviour
         hintsBoxUI.BindDish(currentDishData);
     }
 
-    public void RefreshPreviewScore()
+    public void RefreshPreviewScore()// làm mới điểm dự kiến hiển thị trên center UI, dựa trên những nguyên liệu và gia vị đã chọn, và kỹ thuật hiện tại. Nếu thiếu dữ liệu cần thiết thì sẽ không hiển thị điểm dự kiến
     {
         if (centerCookingPanelUI == null) return;
         if (currentDishData == null) return;
@@ -122,7 +122,7 @@ public class CookingChallengeManager : MonoBehaviour
 
         StartCoroutine(CookSubmitRoutine());
     }
-    public void OnClickClaimReward()
+    public void OnClickClaimReward()// sự kiện khi người chơi nhấn nút nhận thưởng sau khi nấu ăn xong, sẽ phát âm thanh thưởng, và hiển thị log (sau này sẽ thêm phần thưởng vào player data)
     {
         if (AudioManager.Instance != null)
             AudioManager.Instance.PlayCoinReward();
@@ -130,17 +130,17 @@ public class CookingChallengeManager : MonoBehaviour
         Debug.Log("Claim Reward clicked.");
     }
 
-    private IEnumerator CookSubmitRoutine()
+    private IEnumerator CookSubmitRoutine()// quy trình khi người chơi nhấn nút nấu ăn, sẽ có hiệu ứng nấu ăn, sau đó hiển thị kết quả điểm số và phần thưởng dựa trên những nguyên liệu, gia vị đã chọn và kỹ thuật hiện tại
     {
         isCooking = true;
 
         if (AudioManager.Instance != null)
-            AudioManager.Instance.PlayCookStart();
+            AudioManager.Instance.PlayCookStart();// phát âm thanh bắt đầu nấu ăn, để tạo cảm giác đã nấn nút nấu ăn
 
-        if (cookingFX != null)
+        if (cookingFX != null)// phát hiệu ứng nấu ăn, để tạo cảm giác đã nấn nút nấu ăn, và đang trong quá trình n
             cookingFX.PlayCookFX();
 
-        yield return new WaitForSeconds(cookSubmitDelay);
+        yield return new WaitForSeconds(cookSubmitDelay);// đợi một khoảng thời gian để hiệu ứng nấu ăn diễn ra, sau đó mới tính điểm và hiển thị kết quả
 
         List<SelectableIngredientCard> selectedIngredients = cookingSelectionManager.GetSelectedIngredientCards();
         List<SelectableIngredientCard> selectedSeasonings = cookingSelectionManager.GetSelectedSeasoningCards();
@@ -150,7 +150,7 @@ public class CookingChallengeManager : MonoBehaviour
             selectedIngredients,
             selectedSeasonings,
             correctTechniqueForNow
-        );
+        );// tính điểm dựa trên dish hiện tại, những nguyên liệu và gia vị đã chọn, và kỹ thuật hiện tại
 
         scoreResultBoxUI.ShowResult(result);
 
@@ -165,6 +165,16 @@ public class CookingChallengeManager : MonoBehaviour
             if (result.finalScore >= successScoreThreshold)
                 AudioManager.Instance.PlaySuccess();
         }
+        for (int i = 0; i < KitchenTransferManager.Instance.GetTransferredItems().Count; i++)
+        {
+            Debug.Log("Transferred Item: " + KitchenTransferManager.Instance.GetTransferredItems()[i].Key+ " x" + KitchenTransferManager.Instance.GetTransferredItems()[i].Value);
+            Debug.Log("Transferred name item: " + inventoryLookup.TryGetValue(KitchenTransferManager.Instance.GetTransferredItems()[i].Key, out InventoryItemData inventoryItem) ? inventoryItem.displayName : "Unknown");
+        }
+        for (int i = 0; i < selectedIngredients.Count; i++)
+        {
+            Debug.Log("Selected Ingredient: " + selectedIngredients[i].GetItemName());
+        }
+
 
         Debug.Log("=== COOK SUBMIT RESULT ===");
         Debug.Log("Ingredient Vector: " + result.ingredientVector);
