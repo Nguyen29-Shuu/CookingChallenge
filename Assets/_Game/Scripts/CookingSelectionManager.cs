@@ -225,6 +225,7 @@ public class CookingSelectionManager : MonoBehaviour
             if (card != null)
                 card.SetSelected(false);
         }
+        
 
         selectedIngredients.Clear();
         selectedSeasonings.Clear();
@@ -280,6 +281,25 @@ public class CookingSelectionManager : MonoBehaviour
         return new List<SelectableIngredientCard>(selectedSeasonings);
     }
 
+    public Dictionary<string, int> GetSelectedIngredientCounts()
+{
+    Dictionary<string, int> result = new Dictionary<string, int>();
+
+    foreach (var card in selectedIngredients)
+    {
+        if (card == null) continue;
+
+        string itemId = card.GetItemId();
+        if (string.IsNullOrEmpty(itemId)) continue;
+
+        if (!result.ContainsKey(itemId))
+            result[itemId] = 0;
+
+        result[itemId]++;
+    }
+
+    return result;
+}
     // =========================
     // FLOW MỚI
     // =========================

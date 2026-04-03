@@ -144,6 +144,7 @@ public class CookingChallengeManager : MonoBehaviour
 
         List<SelectableIngredientCard> selectedIngredients = cookingSelectionManager.GetSelectedIngredientCards();
         List<SelectableIngredientCard> selectedSeasonings = cookingSelectionManager.GetSelectedSeasoningCards();
+        Dictionary<string, int> selectedIngredientsCounts = cookingSelectionManager.GetSelectedIngredientCounts();
 
         CookingScoreResult result = CookingScoreCalculator.Evaluate(
             currentDishData,
@@ -165,16 +166,13 @@ public class CookingChallengeManager : MonoBehaviour
             if (result.finalScore >= successScoreThreshold)
                 AudioManager.Instance.PlaySuccess();
         }
-        for (int i = 0; i < KitchenTransferManager.Instance.GetTransferredItems().Count; i++)
-        {
-            Debug.Log("Transferred Item: " + KitchenTransferManager.Instance.GetTransferredItems()[i].Key+ " x" + KitchenTransferManager.Instance.GetTransferredItems()[i].Value);
-            Debug.Log("Transferred name item: " + inventoryLookup.TryGetValue(KitchenTransferManager.Instance.GetTransferredItems()[i].Key, out InventoryItemData inventoryItem) ? inventoryItem.displayName : "Unknown");
-        }
-        for (int i = 0; i < selectedIngredients.Count; i++)
-        {
-            Debug.Log("Selected Ingredient: " + selectedIngredients[i].GetItemName());
-        }
 
+
+        foreach (var kvp in selectedIngredientsCounts)
+        {
+            KitchenTransferManager.Instance.DecreaseTransferredItem(kvp.Key, kvp.Value);
+        }
+        // KitchenTransferManager sau khi nấu
 
         Debug.Log("=== COOK SUBMIT RESULT ===");
         Debug.Log("Ingredient Vector: " + result.ingredientVector);

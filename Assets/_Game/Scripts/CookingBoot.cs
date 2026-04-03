@@ -53,7 +53,7 @@ public class CookingBoot : MonoBehaviour
         List<KeyValuePair<InventoryItemData, int>> ingredientItems = new List<KeyValuePair<InventoryItemData, int>>();
         List<KeyValuePair<InventoryItemData, int>> seasoningItems = new List<KeyValuePair<InventoryItemData, int>>();
         Debug.Log("Lấy dữ liệu đã chuyển từ KitchenTransferManager...");
-        IngredientAmountUI amountUI = card.GetComponent<IngredientAmountUI>();
+        //IngredientAmountUI amountUI = card.GetComponent<IngredientAmountUI>();
 
         if (KitchenTransferManager.Instance != null)
         {
@@ -134,6 +134,7 @@ public class CookingBoot : MonoBehaviour
             ui.Setup(displayName, mainIcon, topIcon, stars, false);
         }
 
+        card.SetInventoryItem(inventoryItem);
         card.SetIngredientData(ing);
         card.Init(selection, isSeasoning);
         card.SetSelected(false);
